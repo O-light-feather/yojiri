@@ -347,56 +347,6 @@
       flex-direction: column;
       min-height: 0;
     }
-    .mind-memo-bar {
-      padding: 9px 20px;
-      background: #141820;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-serif);
-      font-size: 0.85rem;
-      color: #cfc8bc;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-    .mind-memo-main {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-    .mind-memo-label {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      color: #c2926e;
-      letter-spacing: 0.08em;
-      flex-shrink: 0;
-    }
-    .last-source-btn {
-      flex-shrink: 0;
-      display: none;
-      align-items: center;
-      gap: 5px;
-      background: #1c222e;
-      border: 1px solid #3c485f;
-      color: #c7d6ec;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .last-source-btn:hover {
-      background: #252e3f;
-      border-color: #7b96bf;
-      color: #fff;
-    }
-    .last-source-btn.show { display: inline-flex; }
-
     .story-log {
       flex: 1;
       overflow-y: auto;
@@ -2477,7 +2427,6 @@
       .tool-pane .tab-nav { display: none; }
       .mobile-back-story { display: flex; justify-content: flex-end; }
 
-      .mind-memo-bar { padding: 8px 14px; font-size: 0.82rem; }
       .story-log { padding: 14px 12px 24px; gap: 11px; }
       .source-group { padding: 10px 11px 12px; }
       .entry-thought { font-size: 0.95rem; line-height: 1.9; }
@@ -2542,14 +2491,6 @@
   <main class="workspace">
     <!-- 左（メイン）：一人称の物語・クリック進行・文中のキーワード入力 -->
     <section class="story-pane">
-      <div class="mind-memo-bar">
-        <div class="mind-memo-main">
-          <span class="mind-memo-label">いまの状況</span>
-          <span id="mind-memo-text">正月の挨拶で、のぶよの家に来ている。</span>
-        </div>
-        <button id="last-source-btn" class="last-source-btn" type="button">直前の資料 ↗</button>
-      </div>
-
       <div id="story-log" class="story-log"></div>
 
       <!-- 1吹き出しずつ進めるバー -->
@@ -2679,6 +2620,6 @@
     </div>
   </div>
 
-  <script src="game-v19.js"></script>
+  <script src="game-v20.js"></script>
 </body>
 </html>
