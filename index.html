@@ -1228,7 +1228,7 @@
       border: 2px solid #2d3340;
       border-radius: 22px;
       padding: 15px 14px 18px;
-      max-width: 320px;
+      max-width: 380px;
       margin: 0 auto 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
@@ -1265,6 +1265,95 @@
     .btn-pickup-amulet:hover { filter: brightness(1.12); }
     .btn-pickup-amulet:active { transform: translateY(1px); }
     .transcript-box { background: #14161c; border: 1px solid #2b303d; border-radius: 6px; padding: 9px 11px; min-height: 68px; font-size: 0.84rem; color: #d8d4ce; margin-top: 8px; }
+    .phone-transcript-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      padding-right: 2px;
+    }
+    .pt-entry {
+      padding: 7px 9px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      background: #1a1f28;
+      border-left: 3px solid #596780;
+      color: #e4e0d8;
+    }
+    .pt-entry.taniguchi {
+      background: #141e19;
+      border-left-color: #5ca67c;
+      color: #ddf0e4;
+    }
+    .pt-entry.self {
+      background: #181d26;
+      border-left-color: #6f94bd;
+      color: #dce6f4;
+    }
+    .pt-entry.system {
+      background: #211617;
+      border-left-color: #c95246;
+      color: #f2d4d0;
+    }
+    .pt-entry.note {
+      background: #161920;
+      border-left-color: #9e8a64;
+      color: #cfc6b4;
+      font-family: var(--font-serif);
+    }
+    .pt-speaker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.86;
+      margin-bottom: 2px;
+    }
+    .phone-contact-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 3px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .phone-contact-badge.tried { background: #e8d5d2; color: #8c2c24; }
+    .phone-contact-badge.done  { background: #d4ebde; color: #1d5e3b; }
+    .pta-jump-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: #efe5cf;
+      border: 1px solid #bfb093;
+      border-left: 4px solid #8a6d3b;
+      border-radius: 4px;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      color: #2d261d;
+      line-height: 1.78;
+    }
+    .doc-next-guide {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #1a212d;
+      border: 1px solid #354660;
+      border-left: 3px solid #6f94bd;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 0.8rem;
+      color: #d6e2f2;
+    }
+    .doc-next-guide.ready {
+      background: #19241e;
+      border-color: #36634b;
+      border-left-color: #5ca67c;
+      color: #d6f0e1;
+    }
 
     /* 探索カード・ノート */
     .spot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
@@ -2620,6 +2709,6 @@
     </div>
   </div>
 
-  <script src="game-v20.js"></script>
+  <script src="game-v21.js"></script>
 </body>
 </html>
