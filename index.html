@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>朝霧沼保育園 調査記録 — 縒児</title>
+  <title>こたつと、古いアルバム</title>
   <style>
     :root {
       --bg-main: #0b0d10;
@@ -60,44 +60,61 @@
       filter: saturate(0.75) contrast(1.06);
     }
 
-    /* タイトル画面 */
+    /* 最初のタイトル画面（日常・ほのぼの系に見える温かい和紙調デザイン） */
     #title-screen {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: radial-gradient(circle at 50% 35%, #1d2027 0%, #090a0d 82%);
+      background: radial-gradient(circle at 50% 30%, #fcf8f0 0%, #efe5d5 72%, #e3d5be 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px 24px;
       text-align: center;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.75s ease;
+    }
+    #title-screen::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(138, 114, 84, 0.28);
+      border-radius: 6px;
+      pointer-events: none;
     }
     #title-screen.hidden {
       opacity: 0;
       pointer-events: none;
     }
     .title-date {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      letter-spacing: 0.2em;
-      color: var(--ink-sub);
-      margin-bottom: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
+      color: #84725e;
+      margin-bottom: 14px;
     }
     .title-main {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 5vw, 3.1rem);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      margin: 0 0 14px;
-      color: #f0ece3;
+      font-size: clamp(1.3rem, 6vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      white-space: nowrap;
+      margin: 0 0 18px;
+      color: #2f2720;
+    }
+    .title-divider {
+      width: 56px;
+      height: 1px;
+      background: #bfa98c;
+      margin: 0 auto 20px;
     }
     .title-sub {
       font-family: var(--font-serif);
-      font-size: 0.96rem;
-      color: #b4b9c2;
-      max-width: 520px;
+      font-size: 0.95rem;
+      color: #5b4f43;
+      max-width: 500px;
+      line-height: 1.95;
       margin: 0 0 34px;
     }
     .title-buttons {
@@ -105,14 +122,148 @@
       flex-direction: column;
       gap: 10px;
       align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    #title-screen .btn-primary {
+      background: #476857;
+      border-color: #3a5748;
+      color: #fbf8f2;
+      padding: 11px 28px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(58, 87, 72, 0.18);
+    }
+    #title-screen .btn-primary:hover {
+      background: #537965;
     }
 
-    /* ツール解放時の演出オーバーレイ */
+    /* 途中表示の本タイトルカード演出（すぅっと浮かび上がるホラー導入） */
+    #main-title-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1150;
+      background: radial-gradient(circle at 50% 42%, #151418 0%, #050507 82%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1.15s ease;
+      cursor: default;
+    }
+    #main-title-overlay.open {
+      display: flex;
+    }
+    #main-title-overlay.visible {
+      opacity: 1;
+    }
+    #main-title-overlay.fading {
+      opacity: 0;
+      transition: opacity 1.25s ease;
+    }
+    .mt-inner {
+      width: 100%;
+      max-width: 960px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.5s ease 0.35s, transform 1.7s ease 0.35s;
+    }
+    #main-title-overlay.visible .mt-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #main-title-overlay.fading .mt-inner {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.85s ease, transform 0.9s ease;
+    }
+    .mt-top {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      color: #9e9aa0;
+      margin-bottom: 16px;
+    }
+    .mt-main {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 5.8vw, 2.9rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      padding-left: 0.16em;
+      white-space: nowrap;
+      margin: 0;
+      color: #f2eee6;
+      text-shadow: 0 0 28px rgba(184, 74, 57, 0.22);
+      transition: letter-spacing 2.2s ease 0.35s;
+    }
+    #main-title-overlay.visible .mt-main {
+      letter-spacing: 0.16em;
+    }
+    .mt-rule {
+      width: 0;
+      height: 1px;
+      margin: 20px auto 18px;
+      background: linear-gradient(90deg, transparent, rgba(196, 86, 70, 0.75), transparent);
+      transition: width 1.7s ease 0.55s;
+    }
+    #main-title-overlay.visible .mt-rule {
+      width: min(320px, 72vw);
+    }
+    .mt-sub {
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      color: #c5b6b2;
+      letter-spacing: 0.1em;
+      line-height: 1.9;
+      margin: 0 0 10px;
+    }
+    .mt-caption {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      color: #7e838e;
+      letter-spacing: 0.14em;
+      margin: 0 0 32px;
+    }
+    .mt-actions {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.9s ease 1.15s, transform 0.9s ease 1.15s;
+    }
+    #main-title-overlay.visible .mt-actions {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #main-title-overlay.fading .mt-actions {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #main-title-overlay .mt-continue-btn {
+      background: #b84a39;
+      border: 1px solid #d46250;
+      color: #fff;
+      padding: 11px 30px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      border-radius: 4px;
+      box-shadow: 0 6px 22px rgba(184, 74, 57, 0.32);
+    }
+    #main-title-overlay .mt-continue-btn:hover {
+      background: #cc5340;
+      box-shadow: 0 6px 26px rgba(204, 83, 64, 0.45);
+    }
+
+    /* ツール解放時の演出オーバーレイ（アルバムを開く段階では穏やかなトーン） */
     #unlock-overlay {
       position: fixed;
       inset: 0;
       z-index: 980;
-      background: rgba(6, 7, 10, 0.88);
+      background: rgba(20, 18, 16, 0.76);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -128,18 +279,17 @@
       opacity: 1;
     }
     #unlock-overlay .unlock-line-top {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.26em;
-      color: #c98a7c;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      color: #d6c5ab;
       margin-bottom: 10px;
     }
     #unlock-overlay .unlock-line-main {
       font-family: var(--font-serif);
-      font-size: clamp(1.25rem, 3.8vw, 1.85rem);
-      letter-spacing: 0.2em;
-      color: #f3efe7;
-      text-shadow: 0 0 24px rgba(184, 74, 57, 0.35);
+      font-size: clamp(1.2rem, 3.6vw, 1.75rem);
+      letter-spacing: 0.18em;
+      color: #f6f1e7;
     }
 
     /* ボタン共通 */
@@ -2490,6 +2640,1021 @@
     .end-sub { margin-top: 18px; color: #8f949e; font-size: 0.9rem; opacity: 0; transition: opacity 2s ease 1.2s; }
     .end-sub.show { opacity: 1; }
 
+
+    .album-page-btn.active {
+      border-color: #d46250;
+      color: #fff;
+    }
+
+    /* ========================================================================
+     * 序盤ライトテーマ（本タイトル『朝霧沼保育園 調査記録』表示前は画面を黒くしない）
+     * ======================================================================== */
+    body[data-theme="light"] {
+      --bg-main: #efe7d8;
+      --bg-story: #fbf8f1;
+      --bg-desk: #f4ede0;
+      --bg-card: #ffffff;
+      --ink-main: #2e261f;
+      --ink-sub: #6c6052;
+      --ink-muted: #8b7e6e;
+      --accent: #476857;
+      --accent-soft: rgba(71, 104, 87, 0.14);
+      --border: #dcd1be;
+      background: var(--bg-main);
+      color: var(--ink-main);
+    }
+    body[data-theme="light"] .btn-primary {
+      background: #476857;
+      border-color: #3a5748;
+      color: #fbf8f2;
+    }
+    body[data-theme="light"] .btn-primary:hover {
+      background: #537965;
+    }
+    body[data-theme="light"] .btn-secondary {
+      background: #f8f3e9;
+      color: #3d332a;
+      border-color: #cfc2ad;
+    }
+    body[data-theme="light"] .btn-secondary:hover {
+      background: #eee5d6;
+      border-color: #b5a489;
+    }
+    body[data-theme="light"] header.app-header {
+      background: rgba(251, 248, 241, 0.96);
+      border-bottom-color: #dcd1be;
+    }
+    body[data-theme="light"] .brand {
+      color: #2f2720;
+    }
+    body[data-theme="light"] .date-badge {
+      background: #f0e7d8;
+      border-color: #d6c9b4;
+      color: #6c6052;
+    }
+    body[data-theme="light"] .save-status {
+      color: #8b7e6e;
+    }
+    body[data-theme="light"] #mobile-view-nav {
+      background: #f4ede0;
+      border-bottom-color: #dcd1be;
+    }
+    body[data-theme="light"] .mnav-btn {
+      background: #fbf8f1;
+      color: #6b5f51;
+      border-color: #d4c7b2;
+    }
+    body[data-theme="light"] .mnav-btn.active {
+      background: #476857;
+      color: #fbf8f2;
+      border-color: #3a5748;
+    }
+    body[data-theme="light"] .mnav-btn.pulse-highlight {
+      border-color: #476857;
+      box-shadow: 0 0 0 2px rgba(71, 104, 87, 0.22);
+    }
+    body[data-theme="light"] .unread-dot {
+      background: #476857;
+      box-shadow: 0 0 6px rgba(71, 104, 87, 0.65);
+    }
+    body[data-theme="light"][data-tools="locked"] .story-pane {
+      border-left-color: #dfd4c2;
+      border-right-color: #dfd4c2;
+      box-shadow: 0 0 40px rgba(84, 68, 48, 0.1);
+    }
+    body[data-theme="light"] .story-pane {
+      background: #fbf8f1;
+      border-right-color: #dcd1be;
+    }
+    body[data-theme="light"] .source-group {
+      border-color: #dfd4c2;
+      background: rgba(255, 255, 255, 0.68);
+    }
+    body[data-theme="light"] .source-group[data-src-cat="album"] {
+      border-left-color: #b48548;
+      background: #fffdf8;
+    }
+    body[data-theme="light"] .source-group-head {
+      border-bottom-color: #dfd4c2;
+    }
+    body[data-theme="light"] .source-cat-pill {
+      background: #ebe2d2;
+      color: #4c3e30;
+    }
+    body[data-theme="light"] .source-group[data-src-cat="album"] .source-cat-pill {
+      background: #f0e3cc;
+      color: #6b4f27;
+    }
+    body[data-theme="light"] .source-title-text {
+      color: #3d332a;
+    }
+    body[data-theme="light"] .source-jump-btn {
+      border-color: #cbbda6;
+      color: #5c4f41;
+    }
+    body[data-theme="light"] .source-jump-btn:hover {
+      background: #eee4d4;
+      color: #2f2720;
+      border-color: #9e8d74;
+    }
+    body[data-theme="light"] .entry-thought {
+      color: #2f2720;
+    }
+    body[data-theme="light"] .entry-thought.date-stamp {
+      color: #7d6f5f;
+      border-bottom-color: #e2d7c5;
+    }
+    body[data-theme="light"] .entry-dialogue {
+      background: #ffffff;
+      border-color: #dfd4c2;
+      border-left-color: #5a8272;
+      color: #2f2720;
+    }
+    body[data-theme="light"] .entry-dialogue.speaker-nobuyo {
+      background: #faf3e6;
+      border-left-color: #b88c4a;
+    }
+    body[data-theme="light"] .dialogue-name {
+      color: #4a6b5d;
+    }
+    body[data-theme="light"] .entry-dialogue.speaker-nobuyo .dialogue-name {
+      color: #8c662e;
+    }
+    body[data-theme="light"] .entry-inline-kw {
+      background: #fffdf8;
+      border-color: #d6c8b2;
+      border-left-color: #476857;
+      color: #2f2720;
+      box-shadow: 0 3px 12px rgba(72, 58, 42, 0.08);
+    }
+    body[data-theme="light"] .entry-inline-kw.solved {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: #2f2720;
+    }
+    body[data-theme="light"] .inline-kw-input {
+      background: #ffffff;
+      color: #2a231c;
+      border-color: #b9aa93;
+      border-bottom-color: #476857;
+    }
+    body[data-theme="light"] .inline-kw-input:focus {
+      border-color: #476857;
+      box-shadow: 0 0 0 2px rgba(71, 104, 87, 0.18);
+    }
+    body[data-theme="light"] .inline-kw-submit {
+      background: #476857;
+      border-color: #3a5748;
+      color: #fff;
+    }
+    body[data-theme="light"] .inline-kw-submit:hover {
+      background: #537965;
+    }
+    body[data-theme="light"] .inline-kw-filled {
+      background: rgba(71, 104, 87, 0.13);
+      border-bottom-color: #476857;
+      color: #264234;
+    }
+    body[data-theme="light"] .inline-kw-meta {
+      border-top-color: #e2d7c5;
+      color: #776a5b;
+    }
+    body[data-theme="light"] .inline-kw-feedback {
+      color: #9e4738;
+    }
+    body[data-theme="light"] .btn-hint-inline {
+      border-color: #c5b69f;
+      color: #5d5144;
+    }
+    body[data-theme="light"] .btn-hint-inline:hover {
+      background: #efe6d7;
+      border-color: #99876e;
+      color: #2f2720;
+    }
+    body[data-theme="light"] .story-next-bar {
+      background: #f5eee2;
+      border-top-color: #dcd1be;
+    }
+    body[data-theme="light"] .next-hint-text {
+      color: #7a6d5e;
+    }
+    body[data-theme="light"] .btn-next-bubble {
+      background: #476857;
+      color: #fbf8f2;
+      border-color: #3a5748;
+      animation: none;
+      box-shadow: 0 2px 10px rgba(58, 87, 72, 0.18);
+    }
+    body[data-theme="light"] .btn-next-bubble:hover {
+      background: #537965;
+      border-color: #476857;
+    }
+    body[data-theme="light"] .story-action-bar {
+      background: #f5eee2;
+      border-top-color: #dcd1be;
+    }
+    body[data-theme="light"] .btn-story-act {
+      background: #476857;
+      color: #fbf8f2;
+      border-color: #3a5748;
+      box-shadow: 0 3px 12px rgba(58, 87, 72, 0.18);
+    }
+    body[data-theme="light"] .btn-story-act:hover {
+      background: #537965;
+      box-shadow: 0 4px 16px rgba(58, 87, 72, 0.25);
+    }
+    body[data-theme="light"] .tool-pane {
+      background: #f4ede0;
+    }
+    body[data-theme="light"] .tab-nav {
+      background: #ebe2d2;
+      border-bottom-color: #dcd1be;
+    }
+    body[data-theme="light"] .tab-btn {
+      color: #726455;
+    }
+    body[data-theme="light"] .tab-btn:hover:not(:disabled) {
+      color: #2f2720;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    body[data-theme="light"] .tab-btn.active {
+      background: #f4ede0;
+      color: #2f2720;
+      border-color: #dcd1be;
+    }
+    body[data-theme="light"] .story-link-banner {
+      background: #fcf9f2;
+      border-color: #d6c8b2;
+      border-left-color: #476857;
+      color: #3a3128;
+    }
+    body[data-theme="light"] .story-link-banner.new-update {
+      background: #f3f7f4;
+      border-color: #b7cdbf;
+      border-left-color: #476857;
+      color: #243b2f;
+    }
+    body[data-theme="light"] .album-book {
+      background: #ebe1cf;
+      border-color: #d2c3aa;
+      box-shadow: 0 8px 22px rgba(90, 74, 52, 0.12);
+    }
+    body[data-theme="light"] .album-header {
+      border-bottom-color: #d2c3aa;
+      color: #2f2720;
+    }
+    body[data-theme="light"] .album-page-paper {
+      background: #fbf7ee;
+      border: 1px solid #dfd3bd;
+    }
+    body[data-theme="light"] .album-page-btn.active {
+      background: #476857;
+      border-color: #3a5748;
+      color: #fff;
+    }
+    body[data-theme="light"] .asset-figure {
+      border-color: #d2c4ab;
+      background: #f4ecde;
+    }
+    body[data-theme="light"] .asset-caption {
+      background: #f2eadb;
+      color: #5d5144;
+      border-top-color: #d9cbb3;
+    }
+    body[data-theme="light"] .asset-placeholder {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f2eadb,
+        #f2eadb 12px,
+        #ece3d2 12px,
+        #ece3d2 24px
+      );
+      color: #5c5042;
+    }
+    body[data-theme="light"] .asset-placeholder .ph-key {
+      color: #6b4e29;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    body[data-theme="light"] .asset-placeholder .ph-desc {
+      color: #4a4035;
+    }
+    body[data-theme="light"] .callout-note {
+      background: #fcf9f2;
+      border-left-color: #476857;
+      color: #3b3228;
+    }
+    body[data-theme="light"] #unlock-overlay {
+      background: rgba(248, 242, 232, 0.9);
+    }
+    body[data-theme="light"] #unlock-overlay .unlock-line-top {
+      color: #7c6b57;
+    }
+    body[data-theme="light"] #unlock-overlay .unlock-line-main {
+      color: #2f2720;
+    }
+
+
+    /* 物語ログ内の区切り線 */
+    .entry-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      font-family: var(--font-serif);
+      margin: 6px 0;
+      animation: fadeInUp 0.28s ease;
+    }
+    .entry-divider::before,
+    .entry-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    body[data-theme="light"] .entry-divider {
+      color: #7d6f5f;
+    }
+    body[data-theme="light"] .entry-divider::before,
+    body[data-theme="light"] .entry-divider::after {
+      background: #dfd3be;
+    }
+
+    /* ========================================================================
+     * 序盤イベント：お年賀の包み 宛先メモ復元（フルワイド・ライトテーマ）
+     * ======================================================================== */
+    #nenga-stage {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 34px;
+      animation: fadeInUp 0.35s ease;
+    }
+    body[data-stage-mode="nenga"] .workspace {
+      display: none !important;
+    }
+    body[data-stage-mode="nenga"] #mobile-view-nav {
+      display: none !important;
+    }
+    body[data-stage-mode="nenga"] #nenga-stage {
+      display: block;
+    }
+
+    .ng-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .ng-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ng-top-title {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #2f2720;
+      margin: 0;
+    }
+    .ng-top-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #4a6b5d;
+      background: rgba(71, 104, 87, 0.12);
+      border: 1px solid rgba(71, 104, 87, 0.32);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .ng-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ng-nobuyo-banner {
+      background: #faf3e6;
+      border: 1px solid #dfcfa8;
+      border-left: 4px solid #b88c4a;
+      border-radius: 8px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: #3a2f22;
+      box-shadow: 0 2px 10px rgba(92, 74, 48, 0.06);
+    }
+    .ng-nobuyo-tag {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7d5924;
+      background: rgba(184, 140, 74, 0.18);
+      border: 1px solid rgba(184, 140, 74, 0.4);
+      padding: 1px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .ng-puzzle-grid {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.25fr) minmax(350px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .ng-panel {
+      background: #fbf8f1;
+      border: 1px solid #dcd1be;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(84, 68, 48, 0.07);
+      color: #2e261f;
+    }
+    .ng-panel-head {
+      background: #ede4d4;
+      border-bottom: 1px solid #dcd1be;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ng-panel-title {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0;
+      color: #2f2720;
+    }
+    .ng-panel-sub {
+      font-size: 0.75rem;
+      color: #6c6052;
+    }
+
+    .ng-kotatsu-surface {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 250, 240, 0.28), transparent 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(110, 78, 46, 0.04) 0px,
+          rgba(110, 78, 46, 0.04) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #dfcca9 0%, #d2ba92 100%);
+      padding: 16px;
+      border-bottom: 1px solid #cbb694;
+    }
+    .ng-parcel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .ng-parcel-card {
+      position: relative;
+      background: rgba(252, 249, 242, 0.94);
+      border: 2px solid #cbb899;
+      border-radius: 9px;
+      padding: 11px 12px 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+    }
+    .ng-parcel-card:hover {
+      border-color: #8f7754;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(72, 54, 34, 0.13);
+    }
+    .ng-parcel-card.selected {
+      border-color: #476857;
+      box-shadow: 0 0 0 3px rgba(71, 104, 87, 0.2), 0 6px 18px rgba(58, 87, 72, 0.14);
+      background: #ffffff;
+    }
+    .ng-parcel-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ng-parcel-num {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2f2720;
+    }
+    .ng-parcel-memo-chip {
+      font-size: 0.69rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #eee6d7;
+      color: #5d5143;
+      border: 1px solid #d5c7b0;
+      white-space: nowrap;
+    }
+    .ng-parcel-memo-chip.set {
+      background: #e7f0ea;
+      color: #2d5140;
+      border-color: #aac5b5;
+      font-weight: 600;
+    }
+    .ng-parcel-svg-wrap {
+      position: relative;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 60%, rgba(164, 134, 96, 0.16), transparent 72%);
+      border-radius: 6px;
+    }
+    .ng-parcel-svg-wrap svg {
+      max-width: 100%;
+      max-height: 106px;
+      filter: drop-shadow(0 5px 8px rgba(54, 38, 22, 0.18));
+    }
+    .ng-stuck-note {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: linear-gradient(135deg, #fbf0b2 0%, #f3e08b 100%);
+      color: #2b2316;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px 4px 8px;
+      border-left: 4px solid #dfc15a;
+      border-radius: 2px;
+      box-shadow: 0 3px 8px rgba(60, 46, 20, 0.22);
+      transform: rotate(2.5deg);
+      pointer-events: none;
+      animation: ngNoteStick 0.22s ease;
+    }
+    @keyframes ngNoteStick {
+      from { transform: scale(1.16) rotate(-2deg); opacity: 0.4; }
+      to   { transform: scale(1) rotate(2.5deg); opacity: 1; }
+    }
+    .ng-unstuck-slot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.68rem;
+      color: #8c7b66;
+      border: 1px dashed #bfb09a;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 2px 7px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .ng-parcel-obs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 22px;
+    }
+    .ng-obs-pill {
+      font-size: 0.69rem;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #f3ece0;
+      color: #544739;
+      border: 1px solid #dfd3bf;
+    }
+    .ng-obs-pill.new {
+      background: #fdf6e3;
+      border-color: #d9bd82;
+      color: #6b4e1e;
+    }
+
+    .ng-inspector-box {
+      padding: 15px 16px 16px;
+      background: #fbf8f1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ng-inspector-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px dashed #dfd3be;
+      padding-bottom: 7px;
+    }
+    .ng-inspector-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2f2720;
+      margin: 0;
+    }
+    .ng-inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ng-inspect-btn {
+      background: #ffffff;
+      color: #362d24;
+      border: 1px solid #c9b99f;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .ng-inspect-btn:hover { background: #f3ebdd; border-color: #9e8a6c; }
+    .ng-inspect-btn.done {
+      background: #f2f7f4;
+      border-color: #9ebca9;
+      color: #2a4c3b;
+    }
+    .ng-inspect-findings {
+      background: #ffffff;
+      border: 1px solid #e2d7c4;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-serif);
+      font-size: 0.87rem;
+      color: #3a3128;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ng-finding-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .ng-finding-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6b5e4f;
+      background: #efe7d8;
+      padding: 1px 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .ng-assign-block {
+      background: #f6efe2;
+      border: 1px solid #dfd2bc;
+      border-radius: 7px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ng-assign-row-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #544739;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ng-sticky-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ng-sticky-pick-btn {
+      background: linear-gradient(180deg, #fcf4c2 0%, #f5e598 100%);
+      color: #2e2518;
+      border: 1px solid #d4bd65;
+      border-left: 4px solid #cda93e;
+      border-radius: 3px;
+      padding: 6px 12px;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .ng-sticky-pick-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(105, 84, 30, 0.2);
+    }
+    .ng-sticky-pick-btn.attached-here {
+      background: #476857;
+      color: #fff;
+      border-color: #355042;
+      border-left-color: #263c30;
+    }
+    .ng-sticky-pick-btn.attached-other {
+      opacity: 0.62;
+    }
+    .ng-memo-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ng-memo-pick-btn {
+      background: #fff;
+      color: #5a4e41;
+      border: 1px solid #d4c6b0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .ng-memo-pick-btn:hover { border-color: #8f7d64; color: #2f2720; }
+    .ng-memo-pick-btn.active {
+      background: #476857;
+      color: #fff;
+      border-color: #3a5748;
+    }
+
+    .ng-submit-bar {
+      padding: 13px 16px;
+      background: #f1e8d8;
+      border-top: 1px solid #dcd1be;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ng-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ng-submit-progress {
+      font-size: 0.8rem;
+      color: #5c4f41;
+      font-family: var(--font-serif);
+    }
+    .ng-feedback-box {
+      background: #fdf4ef;
+      border: 1px solid #ddb5a8;
+      border-left: 4px solid #a65442;
+      border-radius: 6px;
+      padding: 10px 13px;
+      font-family: var(--font-serif);
+      font-size: 0.87rem;
+      color: #4a2820;
+      line-height: 1.8;
+      animation: fadeInUp 0.25s ease;
+    }
+    .ng-feedback-box.ok {
+      background: #f1f7f3;
+      border-color: #a8c7b3;
+      border-left-color: #476857;
+      color: #244032;
+    }
+
+    .ng-clue-tabs {
+      display: flex;
+      background: #ebe2d2;
+      border-bottom: 1px solid #dcd1be;
+      padding: 8px 10px 0;
+      gap: 4px;
+    }
+    .ng-clue-tab {
+      flex: 1;
+      background: transparent;
+      color: #726455;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 8px 8px;
+      font-size: 0.8rem;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ng-clue-tab:hover { color: #2f2720; background: rgba(255, 255, 255, 0.35); }
+    .ng-clue-tab.active {
+      background: #fbf8f1;
+      color: #2f2720;
+      border-color: #dcd1be;
+      font-weight: 700;
+    }
+    .ng-clue-body {
+      padding: 15px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ng-neighbor-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ng-neighbor-ask-btn {
+      background: #ffffff;
+      border: 1px solid #d5c7b0;
+      border-radius: 7px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ng-neighbor-ask-btn:hover { border-color: #9e8868; background: #faf5ec; }
+    .ng-neighbor-ask-btn.asked {
+      border-color: #9ebaa8;
+      background: #f5faf6;
+    }
+    .ng-neighbor-ask-btn.active {
+      border-color: #476857;
+      box-shadow: 0 0 0 2px rgba(71, 104, 87, 0.16);
+    }
+    .ng-nb-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #2f2720;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ng-nb-rel { font-size: 0.72rem; color: #6c6052; }
+    .ng-nb-badge {
+      font-size: 0.65rem;
+      font-family: var(--font-sans);
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #e3efe7;
+      color: #2d5541;
+    }
+    .ng-nobuyo-answer-card {
+      background: #faf3e6;
+      border: 1px solid #dfd0b4;
+      border-left: 3px solid #b88c4a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: #362c20;
+      line-height: 1.88;
+      animation: fadeInUp 0.22s ease;
+    }
+    .ng-nobuyo-memo-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ng-memo-summary-item {
+      background: #ffffff;
+      border: 1px solid #e2d7c5;
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #463c31;
+      line-height: 1.65;
+    }
+    .ng-memo-summary-item strong { color: #2b231a; }
+
+    .ng-receipt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ng-receipt-paper {
+      background: #ffffff;
+      color: #24211d;
+      border: 1px solid #d5ccb9;
+      border-top: 3px dashed #bfb39c;
+      border-bottom: 3px dashed #bfb39c;
+      padding: 13px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.72;
+      box-shadow: 0 3px 10px rgba(80, 64, 42, 0.07);
+    }
+    .ng-receipt-store {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-bottom: 1px dashed #bfb5a2;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+    .ng-receipt-date {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #6b6257;
+      margin-bottom: 7px;
+    }
+    .ng-receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      margin: 4px 0;
+    }
+    .ng-receipt-total {
+      border-top: 1px dashed #bfb5a2;
+      margin-top: 6px;
+      padding-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .ng-fallen-notes-box {
+      background: #f5eedf;
+      border: 1px solid #dfd3bd;
+      border-radius: 7px;
+      padding: 12px 14px;
+    }
+    .ng-fallen-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ng-fallen-item {
+      background: linear-gradient(180deg, #fcf4c2 0%, #f4e497 100%);
+      border: 1px solid #d5bf6a;
+      border-left: 4px solid #cca83b;
+      border-radius: 3px;
+      padding: 7px 10px;
+      font-family: var(--font-serif);
+      color: #2f2516;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 2px 6px rgba(80, 62, 20, 0.12);
+    }
+    .ng-fallen-item.placed {
+      background: #edf4ef;
+      border-color: #a9c5b3;
+      border-left-color: #476857;
+      color: #284637;
+    }
+    .ng-fallen-status {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: #6a5b42;
+    }
+    .ng-fallen-item.placed .ng-fallen-status { color: #3a614d; }
+
+    .ng-hand-memo-paper {
+      background: #fcfaf2;
+      border: 1px solid #d7cbb4;
+      border-radius: 4px;
+      padding: 14px 16px;
+      font-family: var(--font-serif);
+      font-size: 0.87rem;
+      line-height: 1.9;
+      color: #362e24;
+      background-image: linear-gradient(transparent 95%, rgba(130, 115, 92, 0.14) 96%);
+      background-size: 100% 1.9rem;
+      box-shadow: inset 0 0 18px rgba(120, 96, 62, 0.08);
+    }
+    .ng-hand-memo-paper h4 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: #5c4c39;
+    }
+    .ng-hand-memo-paper ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .ng-puzzle-grid { grid-template-columns: 1fr; }
+      #nenga-stage { padding: 10px 10px 26px; }
+      .ng-parcel-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .ng-parcel-svg-wrap { height: 92px; }
+      .ng-parcel-svg-wrap svg { max-height: 86px; }
+    }
+    @media (max-width: 480px) {
+      .ng-parcel-grid { grid-template-columns: 1fr; }
+      .ng-neighbor-btn-grid { grid-template-columns: 1fr; }
+      .ng-fallen-list { grid-template-columns: 1fr; }
+    }
+
     /* スマホレイアウト（980px以下） */
     @media (max-width: 980px) {
       .date-badge, .save-status { display: none; }
@@ -2528,19 +3693,34 @@
     }
   </style>
 </head>
-<body data-amulet="off" data-tools="locked" data-mobile-view="story" data-stage-mode="normal" data-fog="off">
+<body data-theme="light" data-amulet="off" data-tools="locked" data-mobile-view="story" data-stage-mode="normal" data-fog="off">
 
-  <!-- タイトル画面 -->
+  <!-- 最初のタイトル画面（ホラーと思わせない日常風タイトル） -->
   <div id="title-screen">
-    <div class="title-date">2027年1月2日（土）</div>
-    <h1 class="title-main">朝霧沼保育園 調査記録</h1>
+    <div class="title-date">二〇二七年 一月二日</div>
+    <h1 class="title-main">こたつと、古いアルバム</h1>
+    <div class="title-divider"></div>
     <p class="title-sub">
-      正月の挨拶で親戚・のぶよ（80）の家を訪れた。<br />
-      話のネタになればと、一冊の古い卒園アルバムを手に取った。
+      お正月の挨拶に、親戚ののぶよおばあちゃんの家へ。<br />
+      こたつでお茶を飲みながら、昔の思い出アルバムを眺める冬の午後。
     </p>
     <div class="title-buttons">
       <button id="btn-resume-game" class="btn-primary" style="display:none;">続きから再開する</button>
-      <button id="btn-start-game" class="btn-primary">最初から始める</button>
+      <button id="btn-start-game" class="btn-primary">はじめる</button>
+    </div>
+  </div>
+
+  <!-- 途中表示の本タイトルカード（集合写真・のぶよの反応後にすぅっと表示・手動ボタンで暗転して再開） -->
+  <div id="main-title-overlay" aria-hidden="true">
+    <div class="mt-inner">
+      <div class="mt-top">2027.01.02 — 調査開始</div>
+      <h1 class="mt-main">朝霧沼保育園 調査記録</h1>
+      <div class="mt-rule"></div>
+      <p class="mt-sub">「……忘れちゃいけないことを、忘れたような気がするの」</p>
+      <p class="mt-caption">昭和六十年度 すみれ組 卒園アルバムより</p>
+      <div class="mt-actions">
+        <button id="btn-main-title-continue" class="btn-primary mt-continue-btn" type="button">調査を始める</button>
+      </div>
     </div>
   </div>
 
@@ -2553,7 +3733,7 @@
   <!-- ヘッダー -->
   <header class="app-header">
     <div class="header-left">
-      <div class="brand">朝霧沼保育園 調査記録</div>
+      <div id="app-brand" class="brand">こたつと、古いアルバム</div>
       <div class="date-badge">2027.01.02 (SAT)</div>
     </div>
     <div class="header-right">
@@ -2604,6 +3784,9 @@
       <div id="tool-body" class="tool-body"></div>
     </section>
   </main>
+
+  <!-- 序盤イベント：お年賀の包み 宛先メモ復元 -->
+  <section id="nenga-stage" aria-label="お年賀の包み 宛先メモ復元"></section>
 
   <!-- のぶよからの着信モーダル -->
   <div id="incoming-modal" class="modal-backdrop">
@@ -2709,6 +3892,6 @@
     </div>
   </div>
 
-  <script src="game-v23.js"></script>
+  <script src="game-v28.js"></script>
 </body>
 </html>
