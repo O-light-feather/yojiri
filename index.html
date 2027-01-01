@@ -3157,20 +3157,39 @@
       color: #2f2720;
     }
     .ng-parcel-memo-chip {
-      font-size: 0.69rem;
-      padding: 1px 7px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      min-height: 26px;
       border-radius: 999px;
       background: #eee6d7;
-      color: #5d5143;
-      border: 1px solid #d5c7b0;
+      color: #4f4437;
+      border: 1px solid #c9b99e;
       white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ng-parcel-memo-chip:hover:not(:disabled) {
+      background: #e5dac6;
+      border-color: #9e8a6b;
     }
     .ng-parcel-memo-chip.set {
       background: #e7f0ea;
       color: #2d5140;
-      border-color: #aac5b5;
+      border-color: #9ab9a7;
       font-weight: 600;
     }
+    .ng-parcel-memo-chip.picker-open {
+      background: #476857;
+      color: #ffffff;
+      border-color: #355042;
+      box-shadow: 0 0 0 2px rgba(71, 104, 87, 0.22);
+    }
+    .ng-parcel-memo-chip:disabled { cursor: default; opacity: 0.8; }
     .ng-parcel-svg-wrap {
       position: relative;
       width: 100%;
@@ -3193,36 +3212,144 @@
     }
     .ng-stuck-note {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: 5px;
+      right: 5px;
+      z-index: 3;
       background: linear-gradient(135deg, #fbf0b2 0%, #f3e08b 100%);
       color: #2b2316;
       font-family: var(--font-serif);
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 4px 10px 4px 8px;
-      border-left: 4px solid #dfc15a;
+      padding: 4px 9px 4px 8px;
+      min-height: 28px;
+      border: 1px solid #d7be64;
+      border-left: 4px solid #cda93e;
       border-radius: 2px;
       box-shadow: 0 3px 8px rgba(60, 46, 20, 0.22);
-      transform: rotate(2.5deg);
-      pointer-events: none;
+      transform: rotate(2deg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       animation: ngNoteStick 0.22s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+    .ng-stuck-note:hover:not(:disabled) {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 4px 12px rgba(60, 46, 20, 0.3);
+    }
+    .ng-stuck-note.picker-open {
+      transform: rotate(0deg) scale(1.04);
+      outline: 2px solid #476857;
+      outline-offset: 1px;
+    }
+    .ng-stuck-note:disabled { cursor: default; }
     @keyframes ngNoteStick {
       from { transform: scale(1.16) rotate(-2deg); opacity: 0.4; }
-      to   { transform: scale(1) rotate(2.5deg); opacity: 1; }
+      to   { transform: scale(1) rotate(2deg); opacity: 1; }
     }
     .ng-unstuck-slot {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      font-size: 0.68rem;
-      color: #8c7b66;
-      border: 1px dashed #bfb09a;
-      background: rgba(255, 255, 255, 0.65);
-      padding: 2px 7px;
-      border-radius: 3px;
-      pointer-events: none;
+      top: 5px;
+      right: 5px;
+      z-index: 3;
+      font-family: var(--font-sans);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #6b5b47;
+      border: 1px dashed #b29d7f;
+      background: rgba(255, 252, 245, 0.92);
+      padding: 4px 8px;
+      min-height: 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 2px 6px rgba(72, 56, 36, 0.1);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ng-unstuck-slot:hover:not(:disabled) {
+      background: #fdf6dc;
+      border-color: #c29b45;
+      color: #3d301d;
+    }
+    .ng-unstuck-slot.picker-open {
+      background: #476857;
+      border-style: solid;
+      border-color: #355042;
+      color: #ffffff;
+    }
+    .ng-unstuck-slot:disabled { cursor: default; opacity: 0.6; }
+    .ng-chip-caret {
+      font-size: 0.64rem;
+      opacity: 0.78;
+      line-height: 1;
+    }
+
+    /* カード内その場選択ピッカー（スマホ向けクイック選択） */
+    .ng-quick-picker {
+      background: #faf5e8;
+      border: 1px solid #cdb998;
+      border-left: 3px solid #476857;
+      border-radius: 6px;
+      padding: 8px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(68, 52, 32, 0.12);
+      animation: fadeInUp 0.18s ease;
+    }
+    .ng-quick-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4f4335;
+    }
+    .ng-quick-close {
+      background: transparent;
+      border: 1px solid #cbbba0;
+      color: #6b5d4c;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .ng-quick-close:hover {
+      background: #ede4d3;
+      color: #2f2720;
+    }
+    .ng-quick-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ng-quick-options .ng-sticky-pick-btn {
+      padding: 5px 10px;
+      font-size: 0.81rem;
+    }
+    .ng-quick-options .ng-memo-pick-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+    }
+    .ng-quick-unassign-btn {
+      background: #f5eee2;
+      color: #6d473d;
+      border: 1px solid #d2b6ad;
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .ng-quick-unassign-btn:hover {
+      background: #f2dfd9;
+      border-color: #b57b6c;
     }
     .ng-parcel-obs-list {
       display: flex;
@@ -3898,6 +4025,6 @@
     </div>
   </div>
 
-  <script src="game-v29.js"></script>
+  <script src="game-v30.js"></script>
 </body>
 </html>
