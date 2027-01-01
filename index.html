@@ -2739,13 +2739,93 @@
     .dial-digit { width: 48px; height: 54px; background: #0c0e12; border: 2px solid #485063; border-radius: 5px; font-family: var(--font-mono); font-size: 1.6rem; display: flex; align-items: center; justify-content: center; color: #f0ece3; }
     .dial-step { width: 48px; background: #232834; color: #d6dae3; border: 1px solid #3b4254; border-radius: 3px; cursor: pointer; padding: 2px 0; }
 
-    /* END暗転画面 */
-    #end-screen { position: fixed; inset: 0; z-index: 1200; background: #000; color: #ece8e0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    /* END暗転画面（固定表示＋賞品案内フェードイン＋下部戻るボタン） */
+    #end-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: #000;
+      color: #ece8e0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: max(32px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
     #end-screen.open { display: flex; }
-    .end-title { font-family: var(--font-serif); font-size: 2.6rem; letter-spacing: 0.45em; opacity: 0; transition: opacity 2.2s ease; }
+    .end-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 620px;
+    }
+    .end-title {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em;
+      opacity: 0;
+      transition: opacity 2.2s ease;
+    }
     .end-title.show { opacity: 1; }
-    .end-sub { margin-top: 18px; color: #8f949e; font-size: 0.9rem; opacity: 0; transition: opacity 2s ease 1.2s; }
+    .end-prize-notice {
+      margin: 28px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+      letter-spacing: 0.08em;
+      line-height: 1.9;
+      color: #f3eee4;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 2.2s ease, transform 2.2s ease;
+    }
+    .end-prize-notice.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .end-sub {
+      margin-top: 14px;
+      color: #7c828d;
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
     .end-sub.show { opacity: 1; }
+    .end-footer {
+      width: 100%;
+      padding-top: 24px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.8s ease;
+    }
+    .end-footer.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .btn-end-back {
+      background: rgba(255, 255, 255, 0.06);
+      color: #b7becb;
+      border: 1px solid #3c4250;
+      border-radius: 4px;
+      padding: 8px 24px;
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-end-back:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: #6a7488;
+    }
 
 
     .album-page-btn.active {
@@ -4126,13 +4206,16 @@
 
   <!-- END暗転画面 -->
   <div id="end-screen">
-    <div id="end-title" class="end-title">END</div>
-    <div id="end-sub" class="end-sub">
-      朝霧沼保育園 調査記録 — 完<br /><br />
-      <button id="btn-end-restart" class="btn-secondary" style="margin-top:10px;">タイトルへ戻る</button>
+    <div class="end-center">
+      <div id="end-title" class="end-title">END</div>
+      <p id="end-prize-notice" class="end-prize-notice">この画面を担当者に見せ、欲しい賞品番号を指定してください</p>
+      <div id="end-sub" class="end-sub">朝霧沼保育園 調査記録 — 完</div>
+    </div>
+    <div id="end-footer" class="end-footer">
+      <button id="btn-end-back" class="btn-end-back" type="button">戻る</button>
     </div>
   </div>
 
-  <script src="game-v32.js"></script>
+  <script src="game-v33.js"></script>
 </body>
 </html>
