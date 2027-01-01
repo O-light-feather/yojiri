@@ -1637,9 +1637,14 @@
     }
     .notebook-paper .nobuyo-shake { font-weight: 700; letter-spacing: 0.06em; color: #2c1512; }
     .diary-nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-    .diary-tab { background: #1c2029; color: #c7ccd6; border: 1px solid #343b4a; border-radius: 4px; padding: 4px 7px; font-size: 0.72rem; cursor: pointer; }
+    .diary-tab { background: #1c2029; color: #c7ccd6; border: 1px solid #343b4a; border-radius: 4px; padding: 4px 7px; font-size: 0.72rem; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; }
+    .diary-tab:hover:not(:disabled) { background: #262c38; border-color: #6a7994; color: #fff; }
     .diary-tab.active { background: var(--accent); color: #fff; border-color: #d46250; }
     .diary-tab.read { border-color: #4e7d63; }
+    .diary-tab.next-unlock { border-color: #c29b59; color: #f3e4c3; }
+    .diary-tab:disabled, .diary-tab.locked { opacity: 0.34; cursor: not-allowed; border-style: dashed; border-color: #2e3440; color: #7c8391; }
+    .diary-mid-callout { margin-top: 14px; padding: 12px 14px; background: #221918; border: 1px solid #6b3b34; border-left: 4px solid #c95c4c; border-radius: 5px; color: #f2deda; font-family: var(--font-serif); font-size: 0.86rem; line-height: 1.78; }
+    .diary-footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid #38332c; }
 
     .callout-note { background: #1b2029; border-left: 3px solid #6b8cae; padding: 10px 12px; border-radius: 4px; font-size: 0.84rem; margin: 10px 0; }
 
@@ -4404,6 +4409,6 @@
     </div>
   </div>
 
-  <script src="game-v44.js"></script>
+  <script src="game-v45.js"></script>
 </body>
 </html>
