@@ -1757,6 +1757,119 @@
     }
     .rt-btn-primary:hover:not(:disabled) { background: #cb5441; border-color: #e27866; }
 
+    .rt-radio-now-bar {
+      background: #0d121a;
+      border-bottom: 1px solid var(--rt-border);
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #cfe4ec;
+    }
+    .rt-radio-now-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .rt-radio-now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(94, 194, 214, 0.12);
+      border: 1px solid rgba(94, 194, 214, 0.42);
+      color: #8ee0f0;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .rt-radio-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .rt-radio-eq i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: #5ec2d6;
+      border-radius: 1px;
+      animation: rtRadioEq 0.9s ease-in-out infinite alternate;
+    }
+    .rt-radio-eq i:nth-child(2) { animation-delay: 0.22s; height: 9px; }
+    .rt-radio-eq i:nth-child(3) { animation-delay: 0.48s; height: 6px; }
+    @keyframes rtRadioEq {
+      0%   { height: 3px; opacity: 0.55; }
+      100% { height: 11px; opacity: 1; }
+    }
+    .rt-radio-now-status {
+      font-size: 0.72rem;
+      color: #93a6b8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rt-radio-sig-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e0a458;
+      box-shadow: 0 0 6px rgba(224, 164, 88, 0.8);
+      animation: rtRadioBlink 1.8s ease-in-out infinite;
+    }
+    @keyframes rtRadioBlink {
+      0%, 100% { opacity: 1; }
+      45%      { opacity: 0.25; }
+      55%      { opacity: 0.9; }
+      70%      { opacity: 0.35; }
+    }
+    .rt-radio-now-bar.fog {
+      background: #140b0d;
+      border-bottom-color: #4f201d;
+    }
+    .rt-radio-now-bar.fog .rt-radio-now-pill {
+      background: rgba(184, 74, 57, 0.2);
+      border-color: rgba(224, 102, 86, 0.55);
+      color: #ffb8ae;
+    }
+    .rt-radio-now-bar.fog .rt-radio-eq i {
+      animation: none;
+      height: 3px;
+      background: #7a3630;
+      opacity: 0.55;
+    }
+    .rt-radio-now-bar.fog .rt-radio-sig-dot {
+      animation: none;
+      background: #7a3630;
+      box-shadow: none;
+    }
+    .rt-radio-now-bar.fog .rt-radio-now-status {
+      color: #d99d95;
+    }
+    .rt-radio-now-bar.off .rt-radio-now-pill {
+      background: rgba(120, 130, 145, 0.12);
+      border-color: #363e4d;
+      color: #8f98a8;
+    }
+    .rt-radio-now-bar.off .rt-radio-eq i {
+      animation: none;
+      height: 3px;
+      background: #5b6475;
+      opacity: 0.5;
+    }
+    .rt-radio-now-bar.off .rt-radio-sig-dot {
+      animation: none;
+      background: #5b6475;
+      box-shadow: none;
+    }
+
     .rt-hud-bar {
       background: #10141c;
       border-bottom: 1px solid var(--rt-border);
@@ -2707,6 +2820,10 @@
     }
 
     @media (max-width: 960px) {
+      .rt-radio-now-bar {
+        padding: 6px 12px;
+        font-size: 0.74rem;
+      }
       .rt-hud-bar {
         grid-template-columns: repeat(2, 1fr);
         padding: 8px 12px;
@@ -2738,6 +2855,64 @@
     .dial-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .dial-digit { width: 48px; height: 54px; background: #0c0e12; border: 2px solid #485063; border-radius: 5px; font-family: var(--font-mono); font-size: 1.6rem; display: flex; align-items: center; justify-content: center; color: #f0ece3; }
     .dial-step { width: 48px; background: #232834; color: #d6dae3; border: 1px solid #3b4254; border-radius: 3px; cursor: pointer; padding: 2px 0; }
+
+    /* ストーリー挿入ムービー（全画面再生オーバーレイ） */
+    #story-video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1180;
+      background: #000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      overflow: hidden;
+    }
+    #story-video-overlay.open {
+      display: flex;
+    }
+    #story-video-overlay.visible {
+      opacity: 1;
+    }
+    #story-video-overlay.fading {
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+    #story-video-player {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+    .sv-tap-prompt,
+    .sv-error-box {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.78);
+      color: #e6e2da;
+      font-family: var(--font-serif);
+    }
+    .sv-tap-prompt.show,
+    .sv-error-box.show {
+      display: flex;
+    }
+    .sv-play-btn {
+      padding: 12px 30px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(184, 74, 57, 0.35);
+    }
 
     /* END暗転画面（固定表示＋賞品案内フェードイン＋下部戻るボタン） */
     #end-screen {
@@ -4204,6 +4379,19 @@
     </div>
   </div>
 
+  <!-- ストーリー挿入ムービー（全画面再生オーバーレイ） -->
+  <div id="story-video-overlay" aria-hidden="true">
+    <video id="story-video-player" playsinline webkit-playsinline preload="auto"></video>
+    <div id="story-video-tap-prompt" class="sv-tap-prompt">
+      <div style="font-size:0.86rem;color:#b8b3ab;letter-spacing:0.12em;">映像を再生します</div>
+      <button id="btn-story-video-play" type="button" class="btn-primary sv-play-btn">▶ 再生する</button>
+    </div>
+    <div id="story-video-error" class="sv-error-box">
+      <p id="story-video-error-msg" style="margin:0;font-size:0.9rem;line-height:1.8;">映像ファイル（assets/kaeri.mp4）を読み込めませんでした。</p>
+      <button id="btn-story-video-fallback" type="button" class="btn-secondary">物語を続ける →</button>
+    </div>
+  </div>
+
   <!-- END暗転画面 -->
   <div id="end-screen">
     <div class="end-center">
@@ -4216,6 +4404,6 @@
     </div>
   </div>
 
-  <script src="game-v33.js"></script>
+  <script src="game-v44.js"></script>
 </body>
 </html>
