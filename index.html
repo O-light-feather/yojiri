@@ -1327,6 +1327,113 @@
       color: #333029;
     }
 
+
+    /* 隠し資料（数学科大学生ブログ）の縦並び解答＆プルダウン解説 */
+    .math-ans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .math-ans-item {
+      background: #ffffff;
+      border: 1px solid #d5cfc2;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(40, 35, 25, 0.05);
+    }
+    .math-ans-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      flex-wrap: wrap;
+    }
+    .math-ans-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+    }
+    .math-ans-num {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #3d5266;
+      border-radius: 4px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+    }
+    .math-ans-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1f2833;
+      background: #f1f4f8;
+      border: 1px solid #d8e0ea;
+      border-radius: 4px;
+      padding: 2px 8px;
+      word-break: break-all;
+    }
+    .math-exp-toggle {
+      appearance: none;
+      background: #f3efe6;
+      color: #364552;
+      border: 1px solid #c8bfb0;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .math-exp-toggle:hover {
+      background: #e7e0d2;
+      border-color: #9e9482;
+      color: #1d262f;
+    }
+    .math-exp-toggle.open {
+      background: #364552;
+      border-color: #2a3742;
+      color: #ffffff;
+    }
+    .math-exp-panel {
+      display: none;
+      padding: 10px 13px 12px;
+      background: #f7f4ec;
+      border-top: 1px dashed #d4ccbd;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      line-height: 1.75;
+      color: #33302a;
+    }
+    .math-exp-panel.open {
+      display: block;
+    }
+    .math-exp-topic {
+      font-weight: 700;
+      color: #2b4257;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+    }
+    .math-exp-memo {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dotted #d3cab9;
+      color: #635d52;
+      font-size: 0.76rem;
+    }
+
     /* 匿名掲示板スレッド（オカルト板） */
     .doc-paper-thread {
       background: #efefef;
@@ -4026,6 +4133,6 @@
     </div>
   </div>
 
-  <script src="game-v31.js"></script>
+  <script src="game-v32.js"></script>
 </body>
 </html>
