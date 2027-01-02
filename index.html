@@ -2811,6 +2811,53 @@
       background: radial-gradient(circle at 32% 30%, #ff7a70, #a81515 62%, #3d0404 100%);
       box-shadow: 0 0 18px rgba(214, 52, 42, 0.75);
     }
+    .nh-disc-visual {
+      background: #141820;
+      border: 1px solid #353f52;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nh-disc-svg {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(from 35deg, #c6ccd4, #f0f3f7, #9aa4b2, #d8dfe8, #7f8a99, #eef2f7, #c6ccd4);
+      border: 2px solid #8a95a6;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nh-disc-svg::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #141820;
+      border: 3px solid #aeb7c4;
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.8);
+    }
+    .nh-disc-handwriting {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-4deg);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #191c22;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
 
     /* 2ペイン待機カード（物語へ戻っている間の再開カード） */
     .stage-resume-card {
@@ -4362,6 +4409,29 @@
     </div>
   </div>
 
+  <!-- のぶよ家探索モーダル2-b：古いディスク（12/24） -->
+  <div id="nh-modal-disc" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px;text-align:left;">
+      <div style="font-family:var(--font-mono);font-size:0.72rem;color:#c29b59;letter-spacing:0.16em;margin-bottom:4px;">FOUND ITEM</div>
+      <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.15rem;">古いディスク（12/24）</h3>
+      <div class="nh-disc-visual">
+        <div class="nh-disc-svg" aria-hidden="true">
+          <span class="nh-disc-handwriting">12/24</span>
+        </div>
+        <div style="flex:1;min-width:180px;font-family:var(--font-serif);font-size:0.84rem;color:#dfd9ce;line-height:1.75;">
+          仏壇下の引き出しの奥にしまわれていた古いディスク。<br />
+          盤面に油性ペンで<strong>「12/24」</strong>とだけ書かれている。
+        </div>
+      </div>
+      <p id="nh-modal-disc-body" style="font-family:var(--font-serif);font-size:0.88rem;color:#dfd9ce;margin:0 0 16px;line-height:1.85;">
+        今探している『大切なもの』はおそらくこれではないだろう。今は見ないでおいて、ひとまず手元にしまっておこう。
+      </p>
+      <div id="nh-modal-disc-actions" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <button class="nh-btn nh-btn-primary" type="button" onclick="closeNhModal('nh-modal-disc')">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <!-- のぶよ家探索モーダル3：金庫解錠完了 -->
   <div id="nh-modal-clear" class="modal-backdrop">
     <div class="modal-card" style="max-width:480px;text-align:center;">
@@ -4374,10 +4444,10 @@
           <span>古びた布に包まれた<br />ひとつの「赤い玉」</span>
         </div>
       </div>
-      <p style="font-family:var(--font-serif);font-size:0.88rem;color:#dfd9ce;margin:0 0 16px;text-align:left;">
+      <p id="nh-modal-clear-body" style="font-family:var(--font-serif);font-size:0.88rem;color:#dfd9ce;margin:0 0 16px;text-align:left;line-height:1.85;">
         『0630』――朝霧沼保育園が閉園した6月30日に合わせると、カチリと重い音を立てて金庫の蓋が開いた。中には黄ばんだ『のぶよ 保育日誌』と、その下の古びた布に包まれた小指の先ほどの『赤い玉』が収められていた。
       </p>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <div id="nh-modal-clear-actions" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
         <button class="nh-btn" type="button" onclick="closeNhModal('nh-modal-clear')">このまま部屋を見回す</button>
         <button class="nh-btn nh-btn-primary" type="button" onclick="openDiaryFromLockbox()">のぶよの保育日誌を読む</button>
       </div>
@@ -4409,6 +4479,6 @@
     </div>
   </div>
 
-  <script src="game-v45.js"></script>
+  <script src="game-v46.js"></script>
 </body>
 </html>
